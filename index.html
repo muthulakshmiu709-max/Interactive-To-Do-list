@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b55">
+  <meta name="description" content="A clean and simple task manager that saves your tasks in your browser.">
+  <title>DayFlow — Personal To-Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="DayFlow home">
+        <span class="brand-mark">✓</span>
+        <span>dayflow<span class="brand-dot">.</span></span>
+      </a>
+      <span class="top-note"><span class="live-dot"></span> YOUR PERSONAL TASK SPACE</span>
+    </header>
+
+    <main class="main-content">
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">MAKE TODAY COUNT</p>
+          <h1>Your day,<br><span>under control.</span></h1>
+          <p class="welcome-copy">A little progress every day adds up to big results. What would you like to get done?</p>
+        </div>
+        <div class="date-card">
+          <span class="date-icon">✦</span>
+          <span id="today-date">YOUR DAY</span>
+          <strong id="today-day">Today</strong>
+        </div>
+      </section>
+
+      <section class="dashboard" aria-label="Task manager">
+        <div class="summary-row">
+          <div class="summary-copy">
+            <p class="eyebrow">YOUR WORKSPACE</p>
+            <h2>My tasks <span class="heading-sparkle">✳</span></h2>
+          </div>
+          <div class="progress-card">
+            <div class="progress-top"><span>DAILY PROGRESS</span><strong id="progress-label">0%</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+            <p id="progress-caption">Let's get started!</p>
+          </div>
+        </div>
+
+        <form class="task-form" id="task-form">
+          <label class="sr-only" for="task-input">Enter a new task</label>
+          <span class="input-plus" aria-hidden="true">＋</span>
+          <input id="task-input" type="text" maxlength="120" placeholder="What needs to be done?" autocomplete="off">
+          <button class="add-button" type="submit"><span>＋</span> Add task</button>
+        </form>
+        <p class="input-hint">Press <kbd>Enter ↵</kbd> to quickly add a task</p>
+
+        <div class="list-toolbar">
+          <div class="filters" role="group" aria-label="Filter tasks">
+            <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All <span id="all-count">0</span></button>
+            <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active <span id="active-count">0</span></button>
+            <button class="filter-button" type="button" data-filter="done" aria-pressed="false">Completed <span id="done-count">0</span></button>
+          </div>
+          <button class="clear-button" id="clear-completed" type="button">Clear completed</button>
+        </div>
+
+        <ul class="task-list" id="task-list" aria-live="polite"></ul>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">✎</div>
+          <h3 id="empty-title">Your list is a blank canvas.</h3>
+          <p id="empty-copy">Add your first task above and make today count.</p>
+        </div>
+        <footer class="list-footer">
+          <span id="remaining-count">0 tasks remaining</span>
+          <span><span class="storage-icon">▣</span> Saved automatically on this device</span>
+        </footer>
+      </section>
+
+      <p class="bottom-quote">“The secret of getting ahead is getting started.” <span>— Mark Twain</span></p>
+    </main>
+
+    <footer class="site-footer">
+      <span>DAYFLOW <span class="brand-dot">.</span></span>
+      <span>Simple plans. Meaningful progress.</span>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
